@@ -1,24 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Security;
 using System.Security.Permissions;
 using UnityEngine;
 using BepInEx;
-using Unity.Mathematics;
-using RWCustom;
-using Watcher;
-using UnityEngine.Rendering;
-using UnityEngine.Experimental.Rendering;
-using UnityEngine.Video;
-using System.IO;
-using System.Threading.Tasks;
-using System.Drawing;
 using Graphics = UnityEngine.Graphics;
-using MonoMod.Cil;
-using Mono.Cecil.Cil;
-using Mono.Cecil;
-using Color = UnityEngine.Color;
 
 #pragma warning disable CS0618
 
