@@ -54,6 +54,8 @@ public partial class Plugin : BaseUnityPlugin
     public static int ShaderBitMaskRef;
     public static int ShaderBrightnessRef;
 
+    private static Texture2D noiseTex;
+
     private bool IsInit;
     private void RainWorldOnOnModsInit(On.RainWorld.orig_OnModsInit orig, RainWorld self)
     {
@@ -65,17 +67,23 @@ public partial class Plugin : BaseUnityPlugin
             //load shader
             try
             {
-                AssetBundle assetBundle = AssetBundle.LoadFromFile(AssetManager.ResolveFilePath("AssetBundles\\LazyCowboy\\8BitWorld.assets"));
+                //AssetBundle assetBundle = AssetBundle.LoadFromFile(AssetManager.ResolveFilePath("AssetBundles\\LazyCowboy\\8BitWorld.assets"));
+                AssetBundle assetBundle = AssetBundle.LoadFromFile(AssetManager.ResolveFilePath("AssetBundles\\LazyCowboy\\MVM.assets"));
 
-                EffectShader = assetBundle.LoadAsset<Shader>("8BitEffect.shader");
+                //EffectShader = assetBundle.LoadAsset<Shader>("8BitEffect.shader");
+                EffectShader = assetBundle.LoadAsset<Shader>("WarpNoiseTex.shader");
                 if (EffectShader == null)
-                    Logger.LogError("Could not find shader 8BitEffect.shader");
+                    Logger.LogError("Could not find shader WarpNoiseTex.shader");
                 EffectMaterial = new(EffectShader);
 
-                ShaderBitMaskRef = Shader.PropertyToID("TheLazyCowboy1_BitMask");
-                ShaderBrightnessRef = Shader.PropertyToID("TheLazyCowboy1_Brightness");
+                //ShaderBitMaskRef = Shader.PropertyToID("TheLazyCowboy1_BitMask");
+                //ShaderBrightnessRef = Shader.PropertyToID("TheLazyCowboy1_Brightness");
 
                 Futile.instance.camera.gameObject.AddComponent<LowBitEffect>();
+
+                //load colored noise
+                noiseTex = assetBundle.LoadAsset<Texture2D>("ColoredFractalNoise.png"); //is color better than grey?
+                Shader.SetGlobalTexture("TheLazyCowboy1_ColoredNoiseTex", noiseTex);
             }
             catch (Exception ex) { Logger.LogError(ex); }
             
@@ -95,8 +103,8 @@ public partial class Plugin : BaseUnityPlugin
     {
         private void Update()
         {
-            Shader.SetGlobalInt(ShaderBitMaskRef, 4095 << (8 - Options.Bits.Value));
-            Shader.SetGlobalFloat(ShaderBrightnessRef, Options.Brightness.Value);
+            //Shader.SetGlobalInt(ShaderBitMaskRef, 4095 << (8 - Options.Bits.Value));
+            //Shader.SetGlobalFloat(ShaderBrightnessRef, Options.Brightness.Value);
         }
 
         private void OnRenderImage(RenderTexture src, RenderTexture dest)
